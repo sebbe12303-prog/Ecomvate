@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ascend — The SELF Method</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--black2:#0D0D0B;--card:#111110;--border:#1C1C1A;--gold:#C9A84C;--gold-dim:rgba(201,168,76,0.1);--text:#F0EFE8;--muted:#6B6A64;--dim:#2E2E2C;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:16px 40px;border-bottom:0.5px solid var(--border);background:rgba(8,8,8,0.95);backdrop-filter:blur(14px);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--gold);letter-spacing:0.18em;}
+.nav-btn{font-size:11px;font-weight:500;color:var(--black);background:var(--gold);border:none;border-radius:3px;padding:9px 20px;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;}
+.hero{padding:110px 40px 0;text-align:center;background:var(--black);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 30%,rgba(201,168,76,0.05) 0%,transparent 70%);pointer-events:none;}
+.hero-tag{font-size:10px;letter-spacing:0.22em;color:var(--gold);text-transform:uppercase;margin-bottom:20px;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7vw,80px);font-weight:500;line-height:1.08;margin-bottom:18px;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+.hero h1 em{color:var(--gold);font-style:italic;}
+.hero-p{font-size:14px;color:var(--muted);line-height:1.9;max-width:380px;margin:0 auto 32px;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
+.hero-ctas{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:44px;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+.cta-primary{background:var(--gold);color:var(--black);font-size:12px;font-weight:500;padding:14px 40px;border:none;border-radius:3px;cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;transition:opacity 0.2s,transform 0.2s;font-family:'DM Sans',sans-serif;}
+.cta-primary:hover{opacity:0.88;transform:translateY(-1px);}
+.cta-ghost{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.video-wrap{max-width:740px;margin:0 auto;border-radius:6px 6px 0 0;overflow:hidden;border:0.5px solid var(--border);border-bottom:none;opacity:0;animation:fadeUp 0.9s 1s forwards;}
+.video-inner{position:relative;padding-bottom:56.25%;background:#0D0D0A;}
+.video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.play-btn{width:60px;height:60px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;}
+.play-btn:hover{background:var(--gold-dim);}
+.play-icon{width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:16px solid var(--gold);margin-left:4px;}
+.video-label{font-size:11px;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;}
+.video-sub{font-size:11px;color:var(--dim);}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);}
+.num-item{padding:24px 20px;text-align:center;border-right:0.5px solid var(--border);}
+.num-item:last-child{border-right:none;}
+.num-val{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--gold);margin-bottom:4px;}
+.num-label{font-size:10px;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;}
+.sec-eyebrow{font-size:10px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;text-align:center;margin-bottom:12px;}
+.sec-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,40px);font-weight:500;text-align:center;margin-bottom:10px;line-height:1.3;}
+.sec-h2 em{color:var(--gold);font-style:italic;}
+.sec-sub{font-size:13px;color:var(--muted);text-align:center;max-width:420px;margin:0 auto 44px;line-height:1.9;}
+.origin{padding:72px 40px;background:var(--black2);border-bottom:0.5px solid var(--border);}
+.timeline{display:flex;align-items:flex-start;justify-content:center;max-width:680px;margin:0 auto 44px;gap:0;}
+.tl-node{text-align:center;flex:1;}
+.tl-dot{width:10px;height:10px;border-radius:50%;margin:0 auto 12px;}
+.tl-dot.past{background:var(--gold);}
+.tl-dot.now{background:var(--gold);box-shadow:0 0 0 4px rgba(201,168,76,0.2);animation:glow 2s infinite;}
+.tl-year{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text);margin-bottom:5px;}
+.tl-title{font-size:11px;font-weight:500;color:var(--text);margin-bottom:4px;}
+.tl-desc{font-size:10px;color:var(--muted);line-height:1.6;letter-spacing:0.04em;}
+.tl-line{flex:1;height:0.5px;background:var(--gold);opacity:0.3;margin-top:5px;max-width:50px;}
+.spots-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:680px;margin:0 auto;}
+.spot-item{background:var(--card);border:0.5px solid var(--border);border-radius:3px;padding:12px 14px;text-align:center;}
+.spot-country{font-size:11px;font-weight:500;color:var(--text);margin-bottom:4px;}
+.spot-status{font-size:10px;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:5px;}
+.spot-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+.spot-status.full{color:#8A7060;}
+.spot-dot.full-dot{background:#8A7060;animation:none;}
+.spots-note{text-align:center;margin-top:20px;font-size:12px;color:var(--dim);font-style:italic;}
+.manifesto{padding:80px 40px;background:var(--black);border-bottom:0.5px solid var(--border);text-align:center;position:relative;overflow:hidden;}
+.manifesto::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(201,168,76,0.04) 0%,transparent 70%);pointer-events:none;}
+.man-h{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,46px);font-weight:500;line-height:1.2;margin-bottom:24px;max-width:560px;margin-left:auto;margin-right:auto;}
+.man-h em{color:var(--gold);font-style:italic;}
+.man-divider{width:40px;height:0.5px;background:var(--gold);margin:0 auto 24px;opacity:0.4;}
+.man-body{font-size:15px;color:var(--muted);line-height:2.1;max-width:440px;margin:0 auto 40px;}
+.man-body strong{color:var(--text);font-weight:400;}
+.truth-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:0.5px solid var(--border);max-width:540px;margin:0 auto;}
+.truth-item{background:var(--black);padding:20px 22px;text-align:left;}
+.truth-label{font-size:9px;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px;}
+.truth-others{font-size:12px;color:var(--dim);text-decoration:line-through;margin-bottom:6px;}
+.truth-us{font-size:12px;color:var(--text);}
+.truth-us span{color:var(--gold);}
+.story{display:grid;grid-template-columns:1fr 1fr;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);}
+.story-imgs{background:var(--black2);border-right:0.5px solid var(--border);padding:44px 28px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;}
+.story-img-box{width:100%;background:#141412;border:0.5px solid var(--border);border-radius:4px;height:110px;display:flex;align-items:center;justify-content:center;}
+.img-label{font-size:10px;letter-spacing:0.1em;color:var(--dim);text-transform:uppercase;}
+.story-arrow{font-size:16px;color:var(--gold);opacity:0.3;}
+.story-text{padding:48px 40px;}
+.story-eyebrow{font-size:10px;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
+.story-q{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;line-height:1.5;margin-bottom:18px;}
+.story-body{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:10px;}
+.self{padding:72px 40px;background:var(--black2);border-bottom:0.5px solid var(--border);}
+.self-sub{font-size:13px;color:var(--muted);text-align:center;max-width:360px;margin:0 auto 36px;line-height:1.8;}
+.self-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);max-width:640px;margin:0 auto;}
+.self-step{background:var(--black2);padding:28px 14px;text-align:center;transition:background 0.3s;}
+.self-step:hover{background:rgba(201,168,76,0.03);}
+.sl{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:500;color:var(--gold);line-height:1;margin-bottom:8px;}
+.sw{font-size:12px;font-weight:500;color:var(--text);letter-spacing:0.06em;margin-bottom:6px;}
+.sd{font-size:11px;color:var(--muted);line-height:1.6;}
+.pillars{padding:72px 40px;background:var(--black);border-bottom:0.5px solid var(--border);}
+.pillars-sub{font-size:13px;color:var(--muted);text-align:center;max-width:380px;margin:0 auto 36px;line-height:1.8;}
+.pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);max-width:720px;margin:0 auto 32px;}
+.pillar{background:var(--black);padding:28px 16px;text-align:center;transition:background 0.3s;}
+.pillar:hover{background:rgba(201,168,76,0.03);}
+.pillar-icon{font-size:20px;margin-bottom:12px;opacity:0.7;}
+.pillar-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.pillar-desc{font-size:11px;color:var(--muted);line-height:1.7;}
+.pillars-note{text-align:center;font-size:13px;color:var(--muted);max-width:440px;margin:0 auto;line-height:1.9;border-top:0.5px solid var(--border);padding-top:28px;}
+.pillars-note strong{color:var(--text);font-weight:400;}
+.paths{padding:72px 40px;background:var(--black2);border-bottom:0.5px solid var(--border);}
+.paths-sub{font-size:13px;color:var(--muted);text-align:center;max-width:400px;margin:0 auto 40px;line-height:1.9;}
+.paths-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:780px;margin:0 auto;}
+.path-card{background:var(--black);border:0.5px solid var(--border);border-radius:4px;padding:26px 20px;transition:border-color 0.3s;}
+.path-card:hover{border-color:rgba(201,168,76,0.3);}
+.path-card.active{border-color:var(--gold);}
+.path-icon{font-size:10px;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;opacity:0.7;}
+.path-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--text);margin-bottom:8px;line-height:1.3;}
+.path-desc{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
+.path-earn{font-size:11px;color:var(--gold);border-top:0.5px solid var(--border);padding-top:12px;}
+.gallery{padding:72px 40px;background:var(--black);border-bottom:0.5px solid var(--border);}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:740px;margin:0 auto;}
+.g-card{background:var(--card);border:0.5px solid var(--border);border-radius:4px;overflow:hidden;transition:border-color 0.3s;cursor:pointer;}
+.g-card:hover{border-color:var(--gold);}
+.g-img{height:110px;background:#141412;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;border-bottom:0.5px solid var(--border);}
+.g-img-label{font-size:9px;letter-spacing:0.1em;color:var(--dim);text-transform:uppercase;}
+.g-overlay{position:absolute;top:8px;right:8px;background:rgba(201,168,76,0.9);color:var(--black);font-size:9px;font-weight:500;padding:2px 8px;border-radius:2px;}
+.g-body{padding:14px;}
+.g-result{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--gold);margin-bottom:4px;}
+.g-who{font-size:10px;color:var(--dim);letter-spacing:0.06em;margin-bottom:8px;text-transform:uppercase;}
+.g-quote{font-size:11px;color:var(--muted);line-height:1.65;font-style:italic;}
+.coaches{padding:72px 40px;background:var(--black2);border-bottom:0.5px solid var(--border);}
+.coaches-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:700px;margin:0 auto;}
+.coach-card{background:var(--card);border:0.5px solid var(--border);border-radius:4px;overflow:hidden;transition:border-color 0.3s;}
+.coach-card:hover{border-color:var(--gold);}
+.coach-img{height:100px;background:#141412;display:flex;align-items:center;justify-content:center;border-bottom:0.5px solid var(--border);}
+.coach-avatar{width:48px;height:48px;border-radius:50%;background:#1E1E1C;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);}
+.coach-body{padding:14px;}
+.coach-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.coach-role{font-size:10px;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
+.coach-result{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px;}
+.coach-store{font-size:10px;color:var(--dim);border-top:0.5px solid var(--border);padding-top:8px;display:flex;align-items:center;gap:5px;}
+.store-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);}
+.hiw{padding:72px 40px;background:var(--black);border-bottom:0.5px solid var(--border);}
+.hiw-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);max-width:660px;margin:0 auto 24px;}
+.hiw-step{background:var(--black);padding:28px 22px;text-align:center;}
+.hiw-num{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--gold);opacity:0.2;margin-bottom:10px;}
+.hiw-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px;}
+.hiw-desc{font-size:12px;color:var(--muted);line-height:1.7;}
+.pricing{padding:72px 40px;background:var(--black2);border-bottom:0.5px solid var(--border);}
+.p-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:800px;margin:0 auto 12px;}
+.p-card{background:var(--card);border:0.5px solid var(--border);border-radius:4px;padding:26px 20px;}
+.p-card.mid{border:1.5px solid var(--gold);background:#0D0D09;position:relative;}
+.p-card.elite{border:1.5px solid #3A3230;background:#0D0B0B;position:relative;overflow:hidden;}
+.p-card.elite::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(201,168,76,0.03) 0%,transparent 70%);pointer-events:none;}
+.p-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:500;letter-spacing:0.1em;padding:3px 14px;border-radius:20px;white-space:nowrap;text-transform:uppercase;}
+.badge-gold{background:var(--gold);color:var(--black);}
+.badge-dark{background:#1A1512;color:var(--gold);border:0.5px solid #3A3230;}
+.p-tag{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px;color:var(--muted);}
+.p-tag.g{color:var(--gold);}
+.p-tag.e{color:#8A7060;}
+.p-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.p-under{font-size:10px;color:var(--muted);font-style:italic;margin-bottom:2px;}
+.p-namesub{font-size:10px;color:var(--muted);font-style:italic;margin-bottom:14px;min-height:14px;line-height:1.4;}
+.p-price{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;color:var(--text);line-height:1;}
+.p-price.g{color:var(--gold);}
+.p-price.e{color:var(--gold);}
+.p-unit{font-size:10px;color:var(--muted);margin-top:4px;margin-bottom:5px;}
+.binding{display:inline-block;font-size:10px;color:var(--gold);background:rgba(201,168,76,0.08);border:0.5px solid rgba(201,168,76,0.2);border-radius:3px;padding:2px 8px;margin-bottom:14px;}
+.binding.e{color:#8A7060;background:rgba(138,112,96,0.08);border-color:rgba(138,112,96,0.2);}
+.p-line{height:0.5px;background:var(--border);margin-bottom:14px;}
+.p-feat{font-size:12px;color:var(--muted);margin-bottom:8px;padding-left:13px;position:relative;line-height:1.5;}
+.p-feat:before{content:'';position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--dim);}
+.p-feat.g{color:#A8A69E;}
+.p-feat.g:before{background:var(--gold);}
+.p-feat.e{color:#9A9088;}
+.p-feat.e:before{background:#8A7060;}
+.p-feat.off{color:var(--dim);}
+.p-feat.off:before{background:#1A1A18;}
+.delivery-badge{display:flex;align-items:center;gap:6px;background:rgba(201,168,76,0.06);border:0.5px solid rgba(201,168,76,0.15);border-radius:4px;padding:7px 10px;margin-bottom:8px;}
+.db-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse 2s infinite;}
+.db-text{font-size:11px;color:var(--gold);line-height:1.4;}
+.test-badge{display:flex;align-items:center;gap:6px;background:rgba(138,112,96,0.06);border:0.5px solid rgba(138,112,96,0.2);border-radius:4px;padding:7px 10px;margin-bottom:8px;}
+.tb-text{font-size:11px;color:#8A7060;line-height:1.4;}
+.p-btn{margin-top:18px;width:100%;padding:11px;font-size:11px;font-weight:500;border-radius:3px;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;background:transparent;font-family:'DM Sans',sans-serif;}
+.btn-o{border:0.5px solid var(--gold);color:var(--gold);}
+.btn-o:hover{background:var(--gold-dim);}
+.btn-f{border:none;background:var(--gold);color:var(--black);}
+.btn-f:hover{opacity:0.88;}
+.btn-e{border:0.5px solid #3A3230;color:#8A7060;}
+.btn-e:hover{border-color:var(--gold);color:var(--gold);}
+.upgrade-bar{background:#0D0D09;border:0.5px solid #2A2400;border-radius:4px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:800px;margin:0 auto;}
+.ub-text{font-size:12px;color:var(--muted);line-height:1.6;}
+.ub-text strong{color:var(--gold);font-weight:500;}
+.ub-btn{font-size:10px;color:var(--gold);border:0.5px solid var(--gold);border-radius:3px;padding:6px 14px;background:transparent;cursor:pointer;white-space:nowrap;flex-shrink:0;letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Sans',sans-serif;}
+.faq{padding:72px 40px;background:var(--black);border-bottom:0.5px solid var(--border);}
+.faq-list{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:2px;}
+.faq-item{border:0.5px solid var(--border);border-radius:4px;overflow:hidden;}
+.faq-q{width:100%;background:var(--card);border:none;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;transition:background 0.2s;}
+.faq-q:hover{background:#161614;}
+.faq-icon{font-size:18px;color:var(--gold);flex-shrink:0;margin-left:12px;transition:transform 0.3s;}
+.faq-a{display:none;padding:0 20px 16px;background:var(--card);font-size:13px;color:var(--muted);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.guarantee{padding:88px 40px;text-align:center;background:var(--black2);border-bottom:0.5px solid var(--border);position:relative;overflow:hidden;}
+.guarantee::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(201,168,76,0.04) 0%,transparent 70%);pointer-events:none;}
+.g-tag{font-size:10px;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;margin-bottom:16px;}
+.g-val{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,54px);font-weight:500;color:var(--gold);margin-bottom:10px;line-height:1.1;}
+.g-sub{font-size:14px;color:var(--muted);margin-bottom:6px;}
+.g-note{font-size:11px;color:var(--dim);margin-bottom:36px;}
+.g-cta{background:var(--gold);color:var(--black);font-size:12px;font-weight:500;padding:14px 44px;border:none;border-radius:3px;cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;transition:opacity 0.2s,transform 0.2s;font-family:'DM Sans',sans-serif;}
+.g-cta:hover{opacity:0.88;transform:translateY(-1px);}
+.g-ghost{display:block;margin-top:12px;font-size:12px;color:var(--dim);}
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:150;background:rgba(8,8,8,0.97);border-top:0.5px solid var(--border);backdrop-filter:blur(12px);padding:12px 40px;display:flex;justify-content:space-between;align-items:center;transform:translateY(100%);transition:transform 0.4s;}
+.sticky-cta.visible{transform:translateY(0);}
+.sticky-left{font-size:13px;color:var(--text);}
+.sticky-left span{color:var(--gold);}
+.sticky-btns{display:flex;gap:10px;}
+.sticky-btn-o{font-size:11px;color:var(--gold);border:0.5px solid var(--gold);border-radius:3px;padding:8px 16px;background:transparent;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;font-family:'DM Sans',sans-serif;}
+.sticky-btn-f{font-size:11px;color:var(--black);background:var(--gold);border:none;border-radius:3px;padding:8px 16px;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;font-family:'DM Sans',sans-serif;}
+.popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:300;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.popup-overlay.show{display:flex;}
+.popup{background:var(--black2);border:0.5px solid var(--gold);border-radius:8px;padding:36px 32px;max-width:400px;width:90%;text-align:center;position:relative;}
+.popup-close{position:absolute;top:14px;right:16px;font-size:18px;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;}
+.popup-tag{font-size:10px;letter-spacing:0.16em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;}
+.popup-h{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;color:var(--text);margin-bottom:10px;line-height:1.3;}
+.popup-p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:22px;}
+.popup-input{width:100%;background:#141412;border:0.5px solid var(--border);border-radius:3px;padding:11px 14px;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;margin-bottom:10px;outline:none;}
+.popup-input:focus{border-color:var(--gold);}
+.popup-btn{width:100%;background:var(--gold);color:var(--black);font-size:12px;font-weight:500;padding:12px;border:none;border-radius:3px;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Sans',sans-serif;}
+.popup-skip{font-size:11px;color:var(--dim);cursor:pointer;margin-top:12px;display:block;}
+.cookie{position:fixed;bottom:20px;left:20px;max-width:420px;background:var(--black2);border:0.5px solid var(--border);border-radius:6px;padding:16px 18px;z-index:250;display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.cookie-text{font-size:12px;color:var(--muted);line-height:1.6;}
+.cookie-text a{color:var(--gold);text-decoration:none;}
+.cookie-btn{font-size:10px;color:var(--black);background:var(--gold);border:none;border-radius:3px;padding:7px 14px;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+footer{padding:22px 40px;border-top:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--black);}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:500;color:var(--gold);letter-spacing:0.14em;}
+.f-links{display:flex;gap:20px;}
+.f-link{font-size:11px;color:var(--dim);cursor:pointer;text-decoration:none;}
+.f-link:hover{color:var(--muted);}
+.f-note{font-size:10px;color:var(--dim);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 4px rgba(201,168,76,0.2);}50%{box-shadow:0 0 0 7px rgba(201,168,76,0.1);}}
+</style>
+</head>
+<body>
+
+<nav><div class="logo">ASCEND</div><button class="nav-btn">Apply now</button></nav>
+
+<section class="hero">
+  <p class="hero-tag">The SELF Method</p>
+  <h1>Build a life that lasts.<br><em>In your pace. On your terms.</em></h1>
+  <p class="hero-p">We don't just teach e-commerce. We build a system around who you are — so the business fits your life, not the other way around.</p>
+  <div class="hero-ctas">
+    <button class="cta-primary">Start today — 3 500 kr</button>
+    <button class="cta-ghost">or apply for Premium coaching ↓</button>
+  </div>
+  <div class="video-wrap">
+    <div class="video-inner">
+      <div class="video-placeholder">
+        <div class="play-btn"><div class="play-icon"></div></div>
+        <p class="video-label">Watch — how Ascend started</p>
+        <p class="video-sub">Paste your YouTube or Vimeo link here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="numbers">
+  <div class="num-item"><p class="num-val">847</p><p class="num-label">Students worldwide</p></div>
+  <div class="num-item"><p class="num-val">94%</p><p class="num-label">First sale within 7 days</p></div>
+  <div class="num-item"><p class="num-val">3.2M kr</p><p class="num-label">Generated by students</p></div>
+  <div class="num-item"><p class="num-val">2024</p><p class="num-label">Founded in Sweden</p></div>
+</div>
+
+<section class="origin">
+  <p class="sec-eyebrow">How it started</p>
+  <h2 class="sec-h2">Started in Sweden.<br><em>Took it by storm.</em></h2>
+  <p class="sec-sub">Ascend launched in Sweden in 2024. Within months every spot was taken. Sweden is a small country — demand forced us to expand. Now open globally, with a maximum number of spots per country to ensure every student gets the attention they deserve.</p>
+  <div class="timeline">
+    <div class="tl-node"><div class="tl-dot past"></div><p class="tl-year">2024</p><p class="tl-title">Sweden launch</p><p class="tl-desc">Immediate demand.<br>Fully booked.</p></div>
+    <div class="tl-line"></div>
+    <div class="tl-node"><div class="tl-dot past"></div><p class="tl-year">Early 2025</p><p class="tl-title">Scandinavia full</p><p class="tl-desc">Waitlists across<br>Norway & Denmark.</p></div>
+    <div class="tl-line"></div>
+    <div class="tl-node"><div class="tl-dot past"></div><p class="tl-year">Late 2025</p><p class="tl-title">Europe expands</p><p class="tl-desc">Germany, Netherlands,<br>UK open.</p></div>
+    <div class="tl-line"></div>
+    <div class="tl-node"><div class="tl-dot now"></div><p class="tl-year">2026</p><p class="tl-title">Global — limited</p><p class="tl-desc">Max spots<br>per country.</p></div>
+  </div>
+  <div class="spots-grid">
+    <div class="spot-item"><p class="spot-country">Sweden</p><p class="spot-status full"><span class="spot-dot full-dot"></span>Full</p></div>
+    <div class="spot-item"><p class="spot-country">Norway</p><p class="spot-status full"><span class="spot-dot full-dot"></span>Full</p></div>
+    <div class="spot-item"><p class="spot-country">Denmark</p><p class="spot-status"><span class="spot-dot"></span>2 spots left</p></div>
+    <div class="spot-item"><p class="spot-country">Germany</p><p class="spot-status"><span class="spot-dot"></span>4 spots left</p></div>
+    <div class="spot-item"><p class="spot-country">Netherlands</p><p class="spot-status"><span class="spot-dot"></span>3 spots left</p></div>
+    <div class="spot-item"><p class="spot-country">UK</p><p class="spot-status"><span class="spot-dot"></span>5 spots left</p></div>
+    <div class="spot-item"><p class="spot-country">USA</p><p class="spot-status"><span class="spot-dot"></span>8 spots left</p></div>
+    <div class="spot-item"><p class="spot-country">Worldwide</p><p class="spot-status"><span class="spot-dot"></span>Open</p></div>
+  </div>
+  <p class="spots-note">Spots update in real time. We cap each country to protect quality of coaching.</p>
+</section>
+
+<section class="manifesto">
+  <p class="sec-eyebrow">Why Ascend exists</p>
+  <h2 class="man-h">We're not here to sell you a dream.<br><em>We're here to build you a life.</em></h2>
+  <div class="man-divider"></div>
+  <p class="man-body">Everyone else promises 0 to 10k in a month.<br><strong>We build something that's still running in 3 years.</strong><br><br>This isn't a quick fix.<br><strong>It's a lifestyle — built around who you actually are.</strong></p>
+  <div class="truth-grid">
+    <div class="truth-item"><p class="truth-label">What others sell</p><p class="truth-others">A generic course</p><p class="truth-us">We build: <span>your personal plan</span></p></div>
+    <div class="truth-item"><p class="truth-label">What others promise</p><p class="truth-others">Quick results, then nothing</p><p class="truth-us">We deliver: <span>long-term growth</span></p></div>
+    <div class="truth-item"><p class="truth-label">What others do</p><p class="truth-others">Abandon you after purchase</p><p class="truth-us">We do: <span>stay until you win</span></p></div>
+    <div class="truth-item"><p class="truth-label">What others care about</p><p class="truth-others">Your money</p><p class="truth-us">We care about: <span>your life</span></p></div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-imgs">
+    <div class="story-img-box"><span class="img-label">Your Ferrari photo here</span></div>
+    <div class="story-arrow">↓</div>
+    <div class="story-img-box"><span class="img-label">Warehouse / early days</span></div>
+  </div>
+  <div class="story-text">
+    <p class="story-eyebrow">The story behind Ascend</p>
+    <p class="story-q">"I made half a million in a month. And lost everything that actually mattered."</p>
+    <p class="story-body">No relationship. No health. Fast food every day. The money was real — but the life wasn't worth living. So I chose 300k and a life instead.</p>
+    <p class="story-body">That's when I understood — the money follows the person. Fix yourself first. The business comes after.</p>
+    <p class="story-body" style="color:var(--dim);font-size:12px;">Every coach who sold me a course had no real store. They took my money and disappeared. Ascend exists because I refused to be that person.</p>
+  </div>
+</section>
+
+<section class="self">
+  <p class="sec-eyebrow">Our method</p>
+  <h2 class="sec-h2">The SELF Method</h2>
+  <p class="self-sub">A plan tailored to you — your life, your schedule, your goals. Not a generic course you follow alone.</p>
+  <div class="self-steps">
+    <div class="self-step"><p class="sl">S</p><p class="sw">Strip</p><p class="sd">Remove what's holding you back</p></div>
+    <div class="self-step"><p class="sl">E</p><p class="sw">Elevate</p><p class="sd">Build the person before the business</p></div>
+    <div class="self-step"><p class="sl">L</p><p class="sw">Launch</p><p class="sd">First sale within 7 days</p></div>
+    <div class="self-step"><p class="sl">F</p><p class="sw">Flourish</p><p class="sd">Grow the business and the life</p></div>
+  </div>
+</section>
+
+<section class="pillars">
+  <p class="sec-eyebrow">The full picture</p>
+  <h2 class="sec-h2">We don't just teach e-commerce</h2>
+  <p class="pillars-sub">A store that runs but a life that doesn't — isn't success. We coach every part of what makes you perform at your best.</p>
+  <div class="pillars-grid">
+    <div class="pillar"><div class="pillar-icon">🧠</div><p class="pillar-name">Mindset</p><p class="pillar-desc">How you think about failure, success, and your own potential.</p></div>
+    <div class="pillar"><div class="pillar-icon">🏋️</div><p class="pillar-name">Body & health</p><p class="pillar-desc">How you eat, move and sleep. Energy is your most valuable resource.</p></div>
+    <div class="pillar"><div class="pillar-icon">🎯</div><p class="pillar-name">Focus & habits</p><p class="pillar-desc">How you structure your day and build routines that compound.</p></div>
+    <div class="pillar"><div class="pillar-icon">🏪</div><p class="pillar-name">E-commerce</p><p class="pillar-desc">Products, suppliers, ads, scaling — taught by coaches with active stores.</p></div>
+  </div>
+  <p class="pillars-note"><strong>Ascend students outperform not because they learned more tactics</strong> — but because they became someone who could actually execute them.</p>
+</section>
+
+<section class="paths">
+  <p class="sec-eyebrow">Built around you</p>
+  <h2 class="sec-h2">Your life. Your pace.<br>Your goals.</h2>
+  <p class="paths-sub">No single definition of success here. Whether you want extra income on the side or want to go all in — we build the plan around what you actually want.</p>
+  <div class="paths-grid">
+    <div class="path-card"><p class="path-icon">Path 01</p><p class="path-title">Alongside your 9-to-5</p><p class="path-desc">Extra income without quitting your job. We build something that fits around your life — not the other way around.</p><p class="path-earn">Extra 5–20k kr/month on the side</p></div>
+    <div class="path-card active"><p class="path-icon">Path 02</p><p class="path-title">Building towards freedom</p><p class="path-desc">Consistently growing, month by month, until the business replaces your income. Real and sustainable.</p><p class="path-earn">Replace your salary in 6–18 months</p></div>
+    <div class="path-card"><p class="path-icon">Path 03</p><p class="path-title">All in from day one</p><p class="path-desc">Full commitment, full coaching. This is the path to 100k+ months — starting with the right foundation.</p><p class="path-earn">Scale to 100k+ kr/month</p></div>
+  </div>
+</section>
+
+<section class="gallery">
+  <p class="sec-eyebrow">Student results</p>
+  <h2 class="sec-h2">They always knew.<br>Now they have proof.</h2>
+  <p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:36px;">Real students. Real coaches who stayed.</p>
+  <div class="gallery-grid">
+    <div class="g-card"><div class="g-img"><span style="font-size:24px;opacity:0.1;">📊</span><span class="g-img-label">Add screenshot</span><span class="g-overlay">Sweden</span></div><div class="g-body"><p class="g-result">142 000 kr</p><p class="g-who">Month 2 — Ahmed, 24, Stockholm</p><p class="g-quote">"First time someone actually stayed when it got hard."</p></div></div>
+    <div class="g-card"><div class="g-img"><span style="font-size:24px;opacity:0.1;">📊</span><span class="g-img-label">Add screenshot</span><span class="g-overlay">Norway</span></div><div class="g-body"><p class="g-result">First sale day 4</p><p class="g-who">Sara, 28, Oslo</p><p class="g-quote">"Ascend was the first that treated me like a person."</p></div></div>
+    <div class="g-card"><div class="g-img"><span style="font-size:24px;opacity:0.1;">📊</span><span class="g-img-label">Add screenshot</span><span class="g-overlay">Sweden</span></div><div class="g-body"><p class="g-result">89 000 kr</p><p class="g-who">Month 1 — Marcus, 31, Malmö</p><p class="g-quote">"The coaching changed my whole life, not just the store."</p></div></div>
+    <div class="g-card"><div class="g-img"><span style="font-size:24px;opacity:0.1;">📊</span><span class="g-img-label">Add screenshot</span><span class="g-overlay">Denmark</span></div><div class="g-body"><p class="g-result">210 000 kr</p><p class="g-who">Month 3 — Lena, 26, Copenhagen</p><p class="g-quote">"I finally proved everyone wrong. And myself right."</p></div></div>
+    <div class="g-card"><div class="g-img"><span style="font-size:24px;opacity:0.1;">📊</span><span class="g-img-label">Add screenshot</span><span class="g-overlay">Germany</span></div><div class="g-body"><p class="g-result">67 000 kr</p><p class="g-who">Week 3 — Jonas, 22, Berlin</p><p class="g-quote">"Nobody believed in me. My coach never stopped."</p></div></div>
+    <div class="g-card"><div class="g-img"><span style="font-size:24px;opacity:0.1;">📊</span><span class="g-img-label">Add screenshot</span><span class="g-overlay">Sweden</span></div><div class="g-body"><p class="g-result">320 000 kr</p><p class="g-who">Month 2 — Karim, 29, Gothenburg</p><p class="g-quote">"The SELF Method changed how I see myself — the money followed."</p></div></div>
+  </div>
+</section>
+
+<section class="coaches">
+  <p class="sec-eyebrow">The team</p>
+  <h2 class="sec-h2">Meet the coaches</h2>
+  <p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:36px;max-width:360px;margin-left:auto;margin-right:auto;line-height:1.8;">Every Ascend coach runs their own active store. They don't just teach — they do it every single day.</p>
+  <div class="coaches-grid">
+    <div class="coach-card"><div class="coach-img"><div class="coach-avatar">A</div></div><div class="coach-body"><p class="coach-name">Add coach name</p><p class="coach-role">Head Coach — E-commerce</p><p class="coach-result">"Built 3 stores from zero. Specialises in product sourcing and scaling past 100k/month."</p><p class="coach-store"><span class="store-dot"></span>Active store — 240k kr/month</p></div></div>
+    <div class="coach-card"><div class="coach-img"><div class="coach-avatar">B</div></div><div class="coach-body"><p class="coach-name">Add coach name</p><p class="coach-role">Coach — Health & Mindset</p><p class="coach-result">"Certified nutritionist and performance coach. Builds the person before the business."</p><p class="coach-store"><span class="store-dot"></span>Active store — 180k kr/month</p></div></div>
+    <div class="coach-card"><div class="coach-img"><div class="coach-avatar">C</div></div><div class="coach-body"><p class="coach-name">Add coach name</p><p class="coach-role">Coach — Wholesale & Ads</p><p class="coach-result">"Facebook ads specialist with 5 years of wholesale experience across Europe."</p><p class="coach-store"><span class="store-dot"></span>Active store — 310k kr/month</p></div></div>
+  </div>
+</section>
+
+<section class="hiw">
+  <p class="sec-eyebrow">The process</p>
+  <h2 class="sec-h2">Three steps. That's it.</h2>
+  <p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:36px;max-width:340px;margin-left:auto;margin-right:auto;line-height:1.8;">No complexity. No confusion. Just a clear path from where you are to where you want to be.</p>
+  <div class="hiw-steps">
+    <div class="hiw-step"><p class="hiw-num">01</p><p class="hiw-title">Apply or buy</p><p class="hiw-desc">Starter is instant access. Premium and Elite require a short application so we can tailor your plan before day one.</p></div>
+    <div class="hiw-step"><p class="hiw-num">02</p><p class="hiw-title">Get your plan</p><p class="hiw-desc">We build a plan around your life — your schedule, your health, your goals. Not a generic template.</p></div>
+    <div class="hiw-step"><p class="hiw-num">03</p><p class="hiw-title">Start — and stay</p><p class="hiw-desc">Your coach is with you every week. First sale within 7 days. We don't leave until you've made it.</p></div>
+  </div>
+</section>
+
+<section class="pricing">
+  <p class="sec-eyebrow">Choose your path</p>
+  <h2 class="sec-h2" style="margin-bottom:36px;">Three ways to ascend</h2>
+  <div class="p-grid">
+    <div class="p-card"><p class="p-tag">Start here</p><p class="p-name">Ascend Starter</p><p class="p-under">For beginners</p><p class="p-namesub">&nbsp;</p><p class="p-price">3 500 kr</p><p class="p-unit">One time — no recurring fees</p><div style="height:20px;"></div><div class="p-line"></div><p class="p-feat g">Complete dropshipping course</p><p class="p-feat g">SELF Method foundation</p><p class="p-feat g">Community access</p><p class="p-feat g">Add skill modules as you grow</p><p class="p-feat off">No dedicated coach</p><button class="p-btn btn-o">Buy now</button></div>
+    <div class="p-card mid"><span class="p-badge badge-gold">Most chosen</span><p class="p-tag g">Recommended</p><p class="p-name">Ascend Premium</p><p class="p-namesub">How I Bought My First Ferrari</p><p class="p-price g">6 000 kr</p><p class="p-unit">Per month</p><span class="binding">3 months minimum commitment</span><div class="p-line"></div><p class="p-feat g">Tailored e-commerce plan — built for you</p><p class="p-feat g">1-on-1 coaching — health, mindset & business</p><p class="p-feat g">Weekly coaching calls</p><p class="p-feat g">Diet, training & focus plan included</p><p class="p-feat g">Wholesale access</p><p class="p-feat g">Private Premium community</p><button class="p-btn btn-f">Apply now →</button></div>
+    <div class="p-card elite"><span class="p-badge badge-dark">Not for everyone</span><p class="p-tag e">By application only</p><p class="p-name">Ascend Elite</p><p class="p-namesub">A new model in e-commerce</p><p class="p-price e">25 000 kr</p><p class="p-unit">One time — interview required</p><span class="binding e">Must pass screening before entry</span><div class="p-line"></div><div class="delivery-badge"><div class="db-dot"></div><p class="db-text">Local suppliers — <strong>1–3 business day delivery</strong></p></div><div class="test-badge"><p class="tb-text">⚡ Screening test required</p></div><p class="p-feat e">Everything in Premium</p><p class="p-feat e">Guaranteed sales from day one</p><p class="p-feat e">100k / month — guaranteed</p><p class="p-feat e">New wholesale model — local & fast</p><button class="p-btn btn-e">Book screening call →</button></div>
+  </div>
+  <div class="upgrade-bar"><p class="ub-text">Already a Starter member? Upgrade to Premium and get <strong>1 000 kr off your first 4 months</strong> — coaching starts immediately.</p><button class="ub-btn">Upgrade now</button></div>
+</section>
+
+<section class="faq">
+  <p class="sec-eyebrow">Got questions</p>
+  <h2 class="sec-h2" style="margin-bottom:32px;">FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Do I need experience to start?</span><span class="faq-icon">+</span></button><div class="faq-a">No experience needed. Ascend Starter is built specifically for beginners — we take you from zero to your first sale, step by step.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>What if I don't reach 100k in 3 months?</span><span class="faq-icon">+</span></button><div class="faq-a">For Elite members, if you follow the program and don't reach 100k in sales within 3 months — you get every penny back. No questions asked.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>How much time do I need per week?</span><span class="faq-icon">+</span></button><div class="faq-a">Your plan is built around your schedule. Whether you have 5 hours or 40 — your coach adapts to what's realistic for your life right now.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Why is Ascend Elite closed to most people?</span><span class="faq-icon">+</span></button><div class="faq-a">Because we guarantee results — and we can only do that if the student is genuinely ready. If you're not ready yet, we'll tell you exactly what to do first.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>What makes Ascend different from other courses?</span><span class="faq-icon">+</span></button><div class="faq-a">Every coach runs their own active store. We don't teach theory — we teach what's working right now, in our own businesses. And we stay with you until you make it.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Can I upgrade from Starter to Premium?</span><span class="faq-icon">+</span></button><div class="faq-a">Yes — and you get 1 000 kr off per month for your first 4 months as a thank you. The upgrade bar at pricing shows you exactly how.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Is this a quick fix or long-term?</span><span class="faq-icon">+</span></button><div class="faq-a">Long-term. We don't promise overnight results. We build something that's still running in 3 years — at your pace, around your life.</div></div>
+  </div>
+</section>
+
+<section class="guarantee">
+  <p class="g-tag">You made it here. That means something.</p>
+  <p class="g-val">Start building yours today</p>
+  <p class="g-sub">Your pace. Your goals. Your life.</p>
+  <p class="g-note">Elite members: 100k in 3 months — or every penny back.</p>
+  <button class="g-cta">Choose your path →</button>
+  <span class="g-ghost">No pressure. Starter requires no application.</span>
+</section>
+
+<footer>
+  <div class="f-logo">ASCEND</div>
+  <div class="f-links"><a class="f-link" href="#">Privacy Policy</a><a class="f-link" href="#">Terms</a><a class="f-link" href="#">Contact</a></div>
+  <div class="f-note">© 2026 Ascend — The SELF Method</div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <p class="sticky-left">Ready to <span>ascend?</span></p>
+  <div class="sticky-btns"><button class="sticky-btn-o">Starter — 3 500 kr</button><button class="sticky-btn-f">Apply for Premium →</button></div>
+</div>
+
+<div class="popup-overlay" id="exitPopup">
+  <div class="popup">
+    <button class="popup-close" onclick="document.getElementById('exitPopup').classList.remove('show')">×</button>
+    <p class="popup-tag">Before you go</p>
+    <h3 class="popup-h">Get our free guide to your first sale</h3>
+    <p class="popup-p">The exact 7-step process Ascend students use to make their first sale — usually within 4 days. Free.</p>
+    <input class="popup-input" type="email" placeholder="Your email address">
+    <button class="popup-btn">Send me the guide</button>
+    <span class="popup-skip" onclick="document.getElementById('exitPopup').classList.remove('show')">No thanks</span>
+  </div>
+</div>
+
+<div class="cookie" id="cookieBanner">
+  <p class="cookie-text">We use cookies to improve your experience. <a href="#">Privacy Policy</a></p>
+  <button class="cookie-btn" onclick="document.getElementById('cookieBanner').style.display='none'">Accept</button>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{const cta=document.getElementById('stickyCta');if(window.scrollY>600)cta.classList.add('visible');else cta.classList.remove('visible');});
+function toggleFaq(btn){const item=btn.parentElement;const wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');}
+let exitShown=false;
+document.addEventListener('mouseleave',(e)=>{if(e.clientY<10&&!exitShown){exitShown=true;setTimeout(()=>document.getElementById('exitPopup').classList.add('show'),300);}});
+</script>
+</body>
+</html>
